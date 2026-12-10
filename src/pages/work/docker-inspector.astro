@@ -14,10 +14,10 @@ const compare = [
 ];
 
 const features = [
-  { icon: 'stethoscope', title: 'Crash reports', body: 'When a container stops unexpectedly, a report is saved straight away. It names the cause in plain English (out of memory, missing module, database login failed, dependency down, port in use…), highlights the log line it is based on, and includes the seconds of CPU and memory before the crash. Each report comes with a fix to copy, and memory limits have an Apply button. Crash loops are merged into one report with a counter.' },
-  { icon: 'history', title: 'Time machine', body: 'CPU and memory for the host and every container, stored locally: about 10-second resolution for 2 days, then one minute for 7 days. Click any moment to see what was running and what happened in the five minutes around it.' },
-  { icon: 'shield', title: 'Doctor', body: 'Audits how containers are configured and grades each one: database ports published to the whole network, ports that bypass UFW, a mounted Docker socket, privileged mode, secrets in environment variables, missing memory limits or restart policies, unrotated logs, outdated images. Fixes are a Compose snippet to copy or a button that applies the change.' },
-  { icon: 'terminal', title: 'Everything about a container', body: 'Eight tabs per container: live stats with sparklines, logs with ANSI colours and error highlighting, a real interactive shell (xterm.js), a file browser with tar downloads, processes, configuration with masked secrets, and a searchable inspect tree.' },
+  { title: 'Crash reports', body: 'When a container stops unexpectedly, a report is saved straight away. It names the cause in plain English (out of memory, missing module, database login failed, dependency down, port in use…), highlights the log line it is based on, and includes the seconds of CPU and memory before the crash. Each report comes with a fix to copy, and memory limits have an Apply button. Crash loops are merged into one report with a counter.' },
+  { title: 'Time machine', body: 'CPU and memory for the host and every container, stored locally: about 10-second resolution for 2 days, then one minute for 7 days. Click any moment to see what was running and what happened in the five minutes around it.' },
+  { title: 'Doctor', body: 'Audits how containers are configured and grades each one: database ports published to the whole network, ports that bypass UFW, a mounted Docker socket, privileged mode, secrets in environment variables, missing memory limits or restart policies, unrotated logs, outdated images. Fixes are a Compose snippet to copy or a button that applies the change.' },
+  { title: 'Everything about a container', body: 'Eight tabs per container: live stats with sparklines, logs with ANSI colours and error highlighting, a real interactive shell (xterm.js), a file browser with tar downloads, processes, configuration with masked secrets, and a searchable inspect tree.' },
 ] as const;
 
 const gallery = [
@@ -41,7 +41,7 @@ const architecture = [
 ];
 ---
 
-<Base title="Docker Inspector: case study · Mohamed El Korchi" description="A Linux desktop app that records your Docker containers, explains crashes in plain English, rewinds 7 days of metrics and audits configuration. Electron, React, Node.js, SQLite." image="/og-docker-inspector.png">
+<Base world="paper" title="Docker Inspector: case study · Mohamed El Korchi" description="A Linux desktop app that records your Docker containers, explains crashes in plain English, rewinds 7 days of metrics and audits configuration. Electron, React, Node.js, SQLite." image="/og-docker-inspector.png">
   <CaseHeader
     query="SELECT * FROM case_studies WHERE project = 'docker-inspector';"
     title="Docker Inspector"
@@ -60,20 +60,24 @@ const architecture = [
   </div>
 
   <CaseSection label="01 · Why" title="A black box for your containers.">
-    <div class="prose-case max-w-3xl text-[17px] leading-relaxed">
+    <div class="prose-case max-w-[58ch] text-[17px] leading-relaxed">
       <p>When a container dies at 3 a.m., the exit code and a log tail rarely tell the whole story. Docker Inspector <strong>records in the background</strong>: CPU, memory and engine events go into a local SQLite store, so the moments before a crash are still there when you look.</p>
     </div>
-    <div class="mt-8 overflow-x-auto rounded-[22px] border border-line">
-      <table class="w-full min-w-[640px] border-collapse text-left text-[15px]">
-        <thead class="bg-surface-2 font-mono text-[11px] uppercase tracking-[.12em] text-muted">
-          <tr><th class="px-5 py-3.5 font-normal"></th><th class="px-5 py-3.5 font-normal">Docker Desktop</th><th class="px-5 py-3.5 font-normal text-primary">Docker Inspector</th></tr>
+    <div class="mt-8">
+      <table class="ruled">
+        <thead class="hidden md:table-header-group">
+          <tr><th scope="col"><span class="sr-only">Question</span></th><th scope="col" class="wide-col">Docker Desktop</th><th scope="col" class="wide-col text-fg">Docker Inspector</th></tr>
         </thead>
         <tbody>
           {compare.map((row) => (
-            <tr class="border-t border-line bg-surface">
-              <th scope="row" class="px-5 py-4 font-medium text-fg">{row.q}</th>
-              <td class="px-5 py-4 text-muted">{row.desktop}</td>
-              <td class="px-5 py-4 text-fg-2">{row.inspector}</td>
+            <tr>
+              <th scope="row">
+                {row.q}
+                <span class="phone-note text-fg-2"><span class="label">Inspector</span> {row.inspector}</span>
+                <span class="phone-note"><span class="label">Desktop</span> {row.desktop}</span>
+              </th>
+              <td class="wide-col text-muted">{row.desktop}</td>
+              <td class="wide-col">{row.inspector}</td>
             </tr>
           ))}
         </tbody>
@@ -83,13 +87,12 @@ const architecture = [
   </CaseSection>
 
   <CaseSection label="02 · Features" title="Diagnose, rewind, audit.">
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="sheet">
       {features.map((f) => (
-        <article class="card p-6 sm:p-7">
-          <span class="grid size-10 place-items-center rounded-xl bg-cyan/12 text-cyan"><Icon name={f.icon} class="size-5" /></span>
-          <h3 class="mt-4 text-xl">{f.title}</h3>
-          <p class="m-0 mt-2 text-[15px] leading-relaxed text-fg-2">{f.body}</p>
-        </article>
+        <section class="sheet-row">
+          <h3 class="sheet-head">{f.title}</h3>
+          <p class="sheet-body">{f.body}</p>
+        </section>
       ))}
     </div>
     <div class="mt-10 grid gap-5 sm:grid-cols-2">
@@ -104,47 +107,44 @@ const architecture = [
   </CaseSection>
 
   <CaseSection label="03 · Architecture" title="No SDK, one local backend.">
-    <div class="prose-case max-w-3xl text-[17px] leading-relaxed">
-      <p>The UI never talks to Docker directly. A small local backend proxies the Engine API over the Unix socket and adds what the API doesn't provide: <strong>multiplexed live stats, log streaming, an interactive exec session over a hijacked connection, and a file browser built on exec</strong>. The only production dependency is <code class="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[14px]">ws</code>.</p>
+    <div class="prose-case max-w-[58ch] text-[17px] leading-relaxed">
+      <p>The UI never talks to Docker directly. A small local backend proxies the Engine API over the Unix socket and adds what the API doesn't provide: <strong>multiplexed live stats, log streaming, an interactive exec session over a hijacked connection, and a file browser built on exec</strong>. The only production dependency is <code>ws</code>.</p>
     </div>
-    <ul class="mt-8 grid overflow-hidden rounded-[22px] border border-line">
+    <ul class="sheet mt-8 m-0 list-none p-0">
       {architecture.map((a) => (
-        <li class="grid gap-1 border-t border-line bg-surface px-5 py-3.5 first:border-t-0 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
-          <code class="font-mono text-[13px] text-primary">{a.file}</code>
-          <span class="text-[15px] text-fg-2">{a.role}</span>
+        <li class="grid gap-1 border-b border-line py-3 sm:grid-cols-[200px_minmax(0,1fr)] sm:gap-6">
+          <code class="text-[14px] text-fg">{a.file}</code>
+          <span class="text-[16px] text-fg-2">{a.role}</span>
         </li>
       ))}
     </ul>
   </CaseSection>
 
   <CaseSection label="04 · Security" title="Root-equivalent access, handled carefully.">
-    <div class="grid gap-4 md:grid-cols-2">
-      <div class="card p-6 sm:p-7">
-        <h3 class="flex items-center gap-2.5 text-lg"><Icon name="shield" class="size-5 text-green" /> Desktop backend</h3>
-        <ul class="mt-4 grid gap-2.5 text-[15px] text-fg-2">
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Listens on 127.0.0.1 only</span></li>
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Random per-launch token on every API and WebSocket call</span></li>
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Host and Origin validation blocks cross-site requests and DNS rebinding</span></li>
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>No network requests of its own; history never leaves the machine</span></li>
+    <div class="sheet">
+      <section class="sheet-row">
+        <h3 class="sheet-head">Desktop backend</h3>
+        <ul class="sheet-list">
+          <li>Listens on 127.0.0.1 only</li>
+          <li>Random per-launch token on every API and WebSocket call</li>
+          <li>Host and Origin validation blocks cross-site requests and DNS rebinding</li>
+          <li>No network requests of its own; history never leaves the machine</li>
         </ul>
-      </div>
-      <div class="card p-6 sm:p-7">
-        <h3 class="flex items-center gap-2.5 text-lg"><Icon name="shield" class="size-5 text-green" /> Container image</h3>
-        <ul class="mt-4 grid gap-2.5 text-[15px] text-fg-2">
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Multi-stage build on node:22-alpine, about 240 MB, no Electron binary</span></li>
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Unprivileged user, read-only filesystem, all capabilities dropped, no-new-privileges</span></li>
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Port published on loopback only, built-in health check</span></li>
-          <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-green" /><span>Explains the wrong DOCKER_GID in its own logs</span></li>
+      </section>
+      <section class="sheet-row">
+        <h3 class="sheet-head">Container image</h3>
+        <ul class="sheet-list">
+          <li>Multi-stage build on node:22-alpine, about 240 MB, no Electron binary</li>
+          <li>Unprivileged user, read-only filesystem, all capabilities dropped, no-new-privileges</li>
+          <li>Port published on loopback only, built-in health check</li>
+          <li>Explains the wrong DOCKER_GID in its own logs</li>
         </ul>
-      </div>
+      </section>
     </div>
 
-    <a href="/work/firebridge/" class="card group mt-12 flex items-center justify-between gap-6 p-6 transition-colors hover:border-line-strong sm:p-8">
-      <span>
-        <span class="block font-mono text-xs uppercase tracking-[.12em] text-muted">Next case study</span>
-        <span class="mt-2 block text-2xl font-semibold sm:text-3xl">FIREBRIDGE · NASA Space Apps 2026</span>
-      </span>
-      <span class="grid size-12 shrink-0 place-items-center rounded-full bg-primary text-primary-ink transition-transform group-hover:translate-x-1"><Icon name="arrow-right" /></span>
+    <a href="/work/tracking-platform/" class="next-case">
+      <span class="next-case-name">Next: Tracking &amp; Schedules Platform</span>
+      <Icon name="arrow-right" />
     </a>
   </CaseSection>
 </Base>
