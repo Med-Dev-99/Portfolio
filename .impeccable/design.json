@@ -1,0 +1,853 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T18:00:55+00:00",
+  "title": "Design System: mohamedelkorchi.com",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "theme": "light",
+        "canonical": "#0d0d10",
+        "oklch": "oklch(16.0% 0.006 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#414245",
+          "#616165",
+          "#828286",
+          "#a4a5a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "ink-strong": {
+        "role": "primary",
+        "displayName": "Ink Strong",
+        "theme": "light",
+        "canonical": "#2a2a31",
+        "oklch": "oklch(28.8% 0.013 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#24242a",
+          "#414148",
+          "#606068",
+          "#818189",
+          "#a4a4ab",
+          "#c8c8ce",
+          "#eeeef0"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "theme": "light",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "mist-band": {
+        "role": "neutral",
+        "displayName": "Mist Band",
+        "theme": "light",
+        "canonical": "#f8f8f9",
+        "oklch": "oklch(97.9% 0.001 286)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424243",
+          "#616162",
+          "#828283",
+          "#a5a5a6",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "haze": {
+        "role": "neutral",
+        "displayName": "Haze",
+        "theme": "light",
+        "canonical": "#f3f3f5",
+        "oklch": "oklch(96.5% 0.003 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "theme": "light",
+        "canonical": "#ececef",
+        "oklch": "oklch(94.4% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "theme": "light",
+        "canonical": "#dcdce1",
+        "oklch": "oklch(89.6% 0.007 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252528",
+          "#424145",
+          "#616165",
+          "#828286",
+          "#a4a4a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "theme": "light",
+        "canonical": "#4a4a55",
+        "oklch": "oklch(41.3% 0.018 286)",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24242c",
+          "#41414b",
+          "#60606b",
+          "#81818d",
+          "#a4a4ae",
+          "#c8c8d0",
+          "#eeeef1"
+        ]
+      },
+      "muted-slate": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "theme": "light",
+        "canonical": "#6b6b77",
+        "oklch": "oklch(53.2% 0.019 286)",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24242c",
+          "#41414b",
+          "#60606c",
+          "#81818d",
+          "#a4a4ae",
+          "#c8c8d0",
+          "#eeeef1"
+        ]
+      },
+      "live-green": {
+        "role": "secondary",
+        "displayName": "Live Green",
+        "theme": "light",
+        "canonical": "#0a7d4d",
+        "oklch": "oklch(52.0% 0.120 158)",
+        "tonalRamp": [
+          "#000f06",
+          "#002e19",
+          "#044f2f",
+          "#077447",
+          "#3a9767",
+          "#6fb88e",
+          "#a6d7b9",
+          "#e3f3e9"
+        ]
+      },
+      "pulse-green": {
+        "role": "secondary",
+        "displayName": "Pulse Green",
+        "theme": "light",
+        "canonical": "#0a8a55",
+        "oklch": "oklch(55.9% 0.129 157)",
+        "tonalRamp": [
+          "#000f06",
+          "#022d19",
+          "#084f2f",
+          "#107347",
+          "#309864",
+          "#69b98b",
+          "#a3d8b7",
+          "#e2f4e8"
+        ]
+      },
+      "source-cyan": {
+        "role": "tertiary",
+        "displayName": "Source Cyan",
+        "theme": "light",
+        "canonical": "#0e7f9e",
+        "oklch": "oklch(55.5% 0.101 223)",
+        "tonalRamp": [
+          "#000e14",
+          "#002a37",
+          "#024a5d",
+          "#056c87",
+          "#328fad",
+          "#69b0ca",
+          "#a3d2e4",
+          "#e2f2f8"
+        ]
+      },
+      "ingest-blue": {
+        "role": "tertiary",
+        "displayName": "Ingest Blue",
+        "theme": "light",
+        "canonical": "#2f5fd0",
+        "oklch": "oklch(52.0% 0.183 264)",
+        "tonalRamp": [
+          "#000331",
+          "#011768",
+          "#0d359b",
+          "#2857c7",
+          "#4a7ce9",
+          "#77a3fc",
+          "#afc9fd",
+          "#e7efff"
+        ]
+      },
+      "process-violet": {
+        "role": "tertiary",
+        "displayName": "Process Violet",
+        "theme": "light",
+        "canonical": "#6a4fc4",
+        "oklch": "oklch(51.9% 0.175 290)",
+        "tonalRamp": [
+          "#0d002b",
+          "#280960",
+          "#452691",
+          "#6347bb",
+          "#826cde",
+          "#a495f7",
+          "#c7c0fe",
+          "#eeecfe"
+        ]
+      },
+      "store-amber": {
+        "role": "tertiary",
+        "displayName": "Store Amber",
+        "theme": "light",
+        "canonical": "#a35f05",
+        "oklch": "oklch(55.1% 0.124 63)",
+        "tonalRamp": [
+          "#150800",
+          "#381e02",
+          "#613601",
+          "#8c5101",
+          "#b3712b",
+          "#d19761",
+          "#e9c09c",
+          "#faecdf"
+        ]
+      },
+      "alert-red": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "theme": "light",
+        "canonical": "#c23a1e",
+        "oklch": "oklch(54.7% 0.177 33)",
+        "tonalRamp": [
+          "#1e0100",
+          "#490900",
+          "#7a1802",
+          "#af2605",
+          "#d45238",
+          "#f08168",
+          "#fdb5a4",
+          "#ffe9e4"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "theme": "dark",
+        "canonical": "#0b0b0d",
+        "oklch": "oklch(15.1% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424244",
+          "#616164",
+          "#828285",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "night-band": {
+        "role": "neutral",
+        "displayName": "Night Band",
+        "theme": "dark",
+        "canonical": "#0f0f12",
+        "oklch": "oklch(17.0% 0.006 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828286",
+          "#a4a5a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "night-lit": {
+        "role": "neutral",
+        "displayName": "Night Lit",
+        "theme": "dark",
+        "canonical": "#15161a",
+        "oklch": "oklch(20.1% 0.008 275)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#242528",
+          "#414246",
+          "#606166",
+          "#818287",
+          "#a4a5a9",
+          "#c8c9cc",
+          "#eeeeef"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "theme": "dark",
+        "canonical": "#141417",
+        "oklch": "oklch(19.3% 0.006 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828286",
+          "#a4a5a8",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "night-surface-raised": {
+        "role": "neutral",
+        "displayName": "Night Surface Raised",
+        "theme": "dark",
+        "canonical": "#1b1b1f",
+        "oklch": "oklch(22.4% 0.008 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252528",
+          "#414146",
+          "#616165",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeeef"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "theme": "dark",
+        "canonical": "#202025",
+        "oklch": "oklch(24.6% 0.009 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252529",
+          "#414147",
+          "#606166",
+          "#828288",
+          "#a4a4aa",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "night-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Night Hairline Strong",
+        "theme": "dark",
+        "canonical": "#2f2f35",
+        "oklch": "oklch(30.8% 0.011 286)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#252529",
+          "#414147",
+          "#606067",
+          "#818288",
+          "#a4a4aa",
+          "#c9c9cd",
+          "#eeeef0"
+        ]
+      },
+      "moon": {
+        "role": "primary",
+        "displayName": "Moon",
+        "theme": "dark",
+        "canonical": "#ededf0",
+        "oklch": "oklch(94.7% 0.004 286)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "moon-2": {
+        "role": "neutral",
+        "displayName": "Moon 2",
+        "theme": "dark",
+        "canonical": "#a8a8b3",
+        "oklch": "oklch(73.5% 0.016 286)",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#24242b",
+          "#41414a",
+          "#60606a",
+          "#81818b",
+          "#a4a4ad",
+          "#c8c8cf",
+          "#eeeef0"
+        ]
+      },
+      "moon-muted": {
+        "role": "neutral",
+        "displayName": "Moon Muted",
+        "theme": "dark",
+        "canonical": "#8a8a96",
+        "oklch": "oklch(63.7% 0.018 286)",
+        "tonalRamp": [
+          "#0b0b0f",
+          "#24242c",
+          "#41414b",
+          "#60606b",
+          "#81818c",
+          "#a4a4ae",
+          "#c8c8cf",
+          "#eeeef1"
+        ]
+      },
+      "night-green": {
+        "role": "secondary",
+        "displayName": "Night Green",
+        "theme": "dark",
+        "canonical": "#3ccf8e",
+        "oklch": "oklch(76.2% 0.155 160)",
+        "tonalRamp": [
+          "#000f06",
+          "#012d1b",
+          "#074f32",
+          "#0d734b",
+          "#159a65",
+          "#53bd89",
+          "#98dbb6",
+          "#dff5e8"
+        ]
+      },
+      "night-cyan": {
+        "role": "tertiary",
+        "displayName": "Night Cyan",
+        "theme": "dark",
+        "canonical": "#45c2e0",
+        "oklch": "oklch(75.8% 0.115 217)",
+        "tonalRamp": [
+          "#000e13",
+          "#012a34",
+          "#064a58",
+          "#0d6d81",
+          "#1591ab",
+          "#58b3cb",
+          "#9ad4e4",
+          "#dff3f8"
+        ]
+      },
+      "night-blue": {
+        "role": "tertiary",
+        "displayName": "Night Blue",
+        "theme": "dark",
+        "canonical": "#7ea2ff",
+        "oklch": "oklch(72.5% 0.142 267)",
+        "tonalRamp": [
+          "#020629",
+          "#0d1d59",
+          "#223a88",
+          "#3d5ab1",
+          "#5e7ed3",
+          "#85a3ed",
+          "#b2c8fd",
+          "#e7eeff"
+        ]
+      },
+      "night-violet": {
+        "role": "tertiary",
+        "displayName": "Night Violet",
+        "theme": "dark",
+        "canonical": "#ab98f5",
+        "oklch": "oklch(73.3% 0.133 292)",
+        "tonalRamp": [
+          "#0d0324",
+          "#281652",
+          "#46307d",
+          "#654fa5",
+          "#8572c7",
+          "#a698e3",
+          "#cac1f6",
+          "#eeecff"
+        ]
+      },
+      "night-amber": {
+        "role": "tertiary",
+        "displayName": "Night Amber",
+        "theme": "dark",
+        "canonical": "#f0b24a",
+        "oklch": "oklch(80.3% 0.138 77)",
+        "tonalRamp": [
+          "#130900",
+          "#342100",
+          "#593c02",
+          "#815804",
+          "#ac7707",
+          "#cc9c4e",
+          "#e5c391",
+          "#f9eddb"
+        ]
+      },
+      "night-red": {
+        "role": "tertiary",
+        "displayName": "Night Red",
+        "theme": "dark",
+        "canonical": "#ff8a6b",
+        "oklch": "oklch(75.6% 0.149 36)",
+        "tonalRamp": [
+          "#1c0200",
+          "#470e01",
+          "#761e03",
+          "#a4381a",
+          "#c85e42",
+          "#e58970",
+          "#f9b7a5",
+          "#fee9e3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The homepage claim only, centred, max 22ch."
+      },
+      "display-case": {
+        "displayName": "Display Case",
+        "purpose": "Case study titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Row heads, job roles, card names (17 to 20px)."
+      },
+      "title-lg": {
+        "displayName": "Title Large",
+        "purpose": "Sub-section heads such as Education and Certifications."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions, phone notes in tables."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The intro under the claim and section intros, max 56ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Prose, max about 64ch in case studies."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button and tab labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta lines, column heads, captions; sentence case, no tracking."
+      }
+    },
+    "themes": {
+      "light": "Ink on paper; the default when the system has no preference.",
+      "dark": "Night ground, first screen lit from above (Night Lit to Night over one screen height); the header switch overrides the system setting and is remembered."
+    },
+    "shadows": [
+      {
+        "name": "resting",
+        "value": "0 1px 2px rgb(16 16 24 / .04), 0 8px 24px -12px rgb(16 16 24 / .12)",
+        "dark": "0 1px 0 rgb(255 255 255 / .03) inset, 0 8px 24px -12px rgb(0 0 0 / .6)",
+        "purpose": "Small floating panels."
+      },
+      {
+        "name": "window",
+        "value": "0 1px 2px rgb(16 16 24 / .04), 0 24px 60px -24px rgb(16 16 24 / .22)",
+        "dark": "0 1px 0 rgb(255 255 255 / .04) inset, 0 30px 80px -30px rgb(0 0 0 / .8)",
+        "purpose": "The explorer window and diagram tooltips."
+      },
+      {
+        "name": "button-lift",
+        "value": "0 1px 2px rgb(16 16 24 / .05)",
+        "purpose": "Buttons at rest."
+      }
+    ],
+    "surfaces": [
+      {
+        "name": "dark-first-screen-light",
+        "value": "linear-gradient(180deg, #15161a 0, #0e0e11 50vh, #0b0b0d 100vh)",
+        "purpose": "Dark mode only: light falls from above on the first screen."
+      },
+      {
+        "name": "band",
+        "value": "var(--bg-2)",
+        "purpose": "Alternate sections: systems, experience, contact."
+      },
+      {
+        "name": "rails",
+        "value": "1px var(--line) at 50% ± 620px, full page height, from 1360px wide",
+        "purpose": "Frame the content column on wide screens."
+      },
+      {
+        "name": "header-frost",
+        "value": "color-mix(in srgb, var(--bg) 82%, transparent) + blur(14px) saturate(1.6)",
+        "purpose": "Header backing once the page is scrolled; clear at the top."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Button press, arrow nudges."
+      },
+      {
+        "name": "state",
+        "value": "150ms",
+        "purpose": "Hover and pressed colour changes."
+      },
+      {
+        "name": "flow-pulse",
+        "value": "1.9s cubic-bezier(.45, 0, .25, 1), 2 iterations, 0.12s stagger per source",
+        "purpose": "The first screen's drawing, once on load."
+      },
+      {
+        "name": "map-pulse",
+        "value": "1.5s per wire, delay 0.45s per layer, 2 iterations",
+        "purpose": "Architecture maps when they come into view or their tab opens; grey for simulated systems."
+      },
+      {
+        "name": "theme-switch",
+        "value": "View Transition API",
+        "purpose": "Light and dark swap."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animations and transitions collapse to 0.001ms",
+        "purpose": "Pulses do not show; state changes are instant."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "tablet-tabs",
+        "value": "760px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "diagram",
+        "value": "900px",
+        "purpose": "Below: phone pipeline view, chips in one scrolling row."
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "rails",
+        "value": "1360px"
+      },
+      {
+        "name": "zoom-1",
+        "value": "1800px",
+        "purpose": "Page zoom 1.1"
+      },
+      {
+        "name": "zoom-2",
+        "value": "2200px",
+        "purpose": "Page zoom 1.2"
+      },
+      {
+        "name": "zoom-3",
+        "value": "2800px",
+        "purpose": "Page zoom 1.4"
+      }
+    ],
+    "mark": {
+      "file": "public/favicon.svg",
+      "description": "Two rounded squares merging through S-curves into a green one: messy sources in, one trusted output."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a group: Email me.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-10 6L2 7\"/></svg>Email me</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line-strong, #dcdce1);background:var(--surface, #fff);color:var(--text, #0d0d10);font:550 15px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;letter-spacing:-.005em;text-decoration:none;box-shadow:0 1px 2px rgb(16 16 24 / .05);transition:background-color .15s,border-color .15s,transform .15s cubic-bezier(.16,1,.3,1)}.ds-btn svg{width:16px;height:16px}.ds-btn-primary{background:var(--primary, #0d0d10);border-color:var(--primary, #0d0d10);color:var(--primary-ink, #fff)}.ds-btn-primary:hover{background:var(--primary-strong, #2a2a31);border-color:var(--primary-strong, #2a2a31)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--text, #0d0d10);outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Every other action: Resume PDF, Case study, links out.",
+      "html": "<a class=\"ds-btn2\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>Resume PDF</a>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line-strong, #dcdce1);background:var(--surface, #fff);color:var(--text, #0d0d10);font:550 15px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;letter-spacing:-.005em;text-decoration:none;box-shadow:0 1px 2px rgb(16 16 24 / .05);transition:background-color .15s,transform .15s cubic-bezier(.16,1,.3,1)}.ds-btn2 svg{width:16px;height:16px}.ds-btn2:hover{background:var(--surface-2, #f3f3f5)}.ds-btn2:active{transform:translateY(1px)}.ds-btn2:focus-visible{outline:2px solid var(--text, #0d0d10);outline-offset:3px}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "A tool or skill in experience rows and the toolbox.",
+      "html": "<span class=\"ds-tag\">Apache NiFi</span> <span class=\"ds-tag\">PostgreSQL/PostGIS</span> <span class=\"ds-tag\">Azure Databricks</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--line, #ececef);border-radius:999px;font:500 13px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;color:var(--text-2, #4a4a55)}"
+    },
+    {
+      "name": "Status",
+      "kind": "custom",
+      "refersTo": "status",
+      "description": "Whether a system runs on real data: green dot for live, hollow grey ring for simulated.",
+      "html": "<span class=\"ds-status ds-live\">In production</span>&nbsp;&nbsp;<span class=\"ds-status ds-sim\">Simulated data</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;gap:7px;font:500 14px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;white-space:nowrap}.ds-status::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.ds-live{color:var(--green, #0a7d4d)}.ds-sim{color:var(--muted, #6b6b77)}.ds-sim::before{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}"
+    },
+    {
+      "name": "Explorer Tabs",
+      "kind": "nav",
+      "refersTo": "explorer-tab",
+      "description": "The tab bar of the systems window: one tab per system, status dot first.",
+      "html": "<div class=\"ds-exbar\" role=\"tablist\"><button class=\"ds-extab\" aria-selected=\"true\"><i class=\"ds-dot\"></i>Freshtrack</button><button class=\"ds-extab\" aria-selected=\"false\"><i class=\"ds-dot\"></i>FIREBRIDGE</button><button class=\"ds-extab\" aria-selected=\"false\"><i class=\"ds-dot ds-ring\"></i>Smart Farming</button></div>",
+      "css": ".ds-exbar{display:flex;gap:4px;padding:8px;background:var(--bg-2, #f8f8f9);border:1px solid var(--line, #ececef);border-radius:18px 18px 0 0}.ds-extab{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:8px 14px;border:0;border-radius:10px;background:transparent;font:550 14.5px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;letter-spacing:-.01em;color:var(--text-2, #4a4a55);cursor:pointer;transition:color .15s,background-color .15s}.ds-extab:hover{color:var(--text, #0d0d10)}.ds-extab[aria-selected=true]{color:var(--text, #0d0d10);background:var(--surface, #fff);box-shadow:0 0 0 1px var(--line-strong, #dcdce1),0 1px 2px rgb(16 16 24 / .06)}.ds-extab:focus-visible{outline:2px solid var(--text, #0d0d10);outline-offset:2px}.ds-dot{width:7px;height:7px;border-radius:50%;background:var(--green, #0a7d4d)}.ds-ring{background:transparent;box-shadow:inset 0 0 0 1.5px var(--muted, #6b6b77)}"
+    },
+    {
+      "name": "Flow Chips",
+      "kind": "chip",
+      "refersTo": "flow-chip",
+      "description": "Pick one flow of a diagram to highlight; pressed is solid ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All routes</button><button class=\"ds-chip\" aria-pressed=\"false\">Maritime track &amp; trace</button><button class=\"ds-chip\" aria-pressed=\"false\">Document AI</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{min-height:34px;padding:5px 13px;border:1px solid var(--line, #ececef);border-radius:999px;background:var(--surface, #fff);color:var(--text-2, #4a4a55);font:500 13.5px/1.2 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s}.ds-chip:hover{color:var(--text, #0d0d10);border-color:var(--line-strong, #dcdce1)}.ds-chip[aria-pressed=true]{background:var(--primary, #0d0d10);border-color:var(--primary, #0d0d10);color:var(--primary-ink, #fff)}.ds-chip:focus-visible{outline:2px solid var(--text, #0d0d10);outline-offset:2px}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Mark and name left, four links centred, theme switch and a small Email me right.",
+      "html": "<header class=\"ds-hdr\"><a class=\"ds-name\" href=\"#\"><svg viewBox=\"4 5 24 22\" width=\"24\" height=\"22\"><path d=\"M13 10.5c3.5 0 2.5 5.5 6 5.5M13 21.5c3.5 0 2.5-5.5 6-5.5\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\".5\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><rect x=\"6\" y=\"7\" width=\"7\" height=\"7\" rx=\"2\" fill=\"currentColor\"/><rect x=\"6\" y=\"18\" width=\"7\" height=\"7\" rx=\"2\" fill=\"currentColor\"/><rect x=\"19\" y=\"12.5\" width=\"7\" height=\"7\" rx=\"2\" fill=\"#0a7d4d\"/></svg>Mohamed El Korchi</a><nav><a href=\"#\">Work</a><a href=\"#\">Experience</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav><a class=\"ds-mini\" href=\"#\">Email me</a></header>",
+      "css": ".ds-hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line, #ececef)}.ds-name{display:inline-flex;align-items:center;gap:10px;font:600 15.5px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;letter-spacing:-.015em;color:var(--text, #0d0d10);text-decoration:none}.ds-hdr nav{display:flex;gap:2px}.ds-hdr nav a{padding:8px 12px;border-radius:8px;font:500 14.5px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;color:var(--text-2, #4a4a55);text-decoration:none;transition:color .15s,background-color .15s}.ds-hdr nav a:hover{color:var(--text, #0d0d10);background:var(--surface-2, #f3f3f5)}.ds-mini{min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--primary, #0d0d10);color:var(--primary-ink, #fff);font:550 14px/1 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;text-decoration:none}"
+    },
+    {
+      "name": "Pattern Drawing",
+      "kind": "custom",
+      "refersTo": "pattern-drawing",
+      "description": "The first screen's drawing: sources merge into Ingest, Validate, Store, Serve; the output is ringed in green.",
+      "html": "<svg class=\"ds-flow\" viewBox=\"0 0 640 150\"><g fill=\"none\" stroke-width=\"1.5\"><path class=\"w\" d=\"M150 30C190 30 180 75 214 75\"/><path class=\"w\" d=\"M150 75H214\"/><path class=\"w\" d=\"M150 120C190 120 180 75 214 75\"/><path class=\"w\" d=\"M214 75H620\"/></g><g class=\"s\"><rect x=\"2\" y=\"14\" width=\"148\" height=\"32\" rx=\"16\"/><circle cx=\"20\" cy=\"30\" r=\"3.5\"/><text x=\"32\" y=\"35\">Carrier APIs</text></g><g class=\"s\"><rect x=\"2\" y=\"59\" width=\"148\" height=\"32\" rx=\"16\"/><circle cx=\"20\" cy=\"75\" r=\"3.5\"/><text x=\"32\" y=\"80\">NASA FIRMS</text></g><g class=\"s\"><rect x=\"2\" y=\"104\" width=\"148\" height=\"32\" rx=\"16\"/><circle cx=\"20\" cy=\"120\" r=\"3.5\"/><text x=\"32\" y=\"125\">IoT trackers</text></g><g class=\"n\"><rect x=\"214\" y=\"51\" width=\"124\" height=\"48\" rx=\"12\"/><circle cx=\"232\" cy=\"75\" r=\"4\" fill=\"#2f5fd0\"/><text x=\"244\" y=\"80\">Ingest</text></g><g class=\"n\"><rect x=\"352\" y=\"51\" width=\"124\" height=\"48\" rx=\"12\"/><circle cx=\"370\" cy=\"75\" r=\"4\" fill=\"#a35f05\"/><text x=\"382\" y=\"80\">Store</text></g><g class=\"n o\"><rect x=\"490\" y=\"51\" width=\"130\" height=\"48\" rx=\"12\"/><circle cx=\"508\" cy=\"75\" r=\"4\" fill=\"#0a7d4d\"/><text x=\"520\" y=\"80\">Serve</text></g></svg>",
+      "css": ".ds-flow{width:100%;max-width:640px;font-family:'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif}.ds-flow .w{stroke:var(--line-strong, #dcdce1)}.ds-flow .s rect{fill:var(--bg-2, #f8f8f9);stroke:var(--line, #ececef)}.ds-flow .s circle{fill:var(--cyan, #0e7f9e)}.ds-flow .s text{font-size:13px;font-weight:500;fill:var(--text-2, #4a4a55)}.ds-flow .n rect{fill:var(--surface, #fff);stroke:var(--line-strong, #dcdce1)}.ds-flow .n text{font-size:15px;font-weight:600;fill:var(--text, #0d0d10)}.ds-flow .o rect{stroke:var(--green, #0a7d4d);stroke-width:1.5}"
+    },
+    {
+      "name": "Next Case Panel",
+      "kind": "card",
+      "refersTo": "next-case",
+      "description": "The quiet panel at the end of a case study that leads to the next one.",
+      "html": "<a class=\"ds-next\" href=\"#\"><span><span class=\"ds-lbl\">Next case study</span><span class=\"ds-nm\">FIREBRIDGE</span></span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-next{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 28px;border:1px solid var(--line, #ececef);border-radius:16px;background:var(--bg-2, #f8f8f9);color:var(--text, #0d0d10);text-decoration:none;transition:border-color .15s,background-color .15s}.ds-next>span{display:grid;gap:4px}.ds-lbl{font:500 13px/1.3 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;color:var(--muted, #6b6b77)}.ds-nm{font:600 24px/1.2 'Mona Sans Variable', ui-sans-serif, system-ui, sans-serif;letter-spacing:-.025em}.ds-next svg{width:22px;height:22px;transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-next:hover{border-color:var(--line-strong, #dcdce1);background:var(--surface-2, #f3f3f5)}.ds-next:hover svg{transform:translateX(4px)}.ds-next:focus-visible{outline:2px solid var(--text, #0d0d10);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Lit Schematic",
+    "overview": "**Creative North Star: \"The Well-Lit Schematic\"**\n\nThe site reads like the product page of a well-made data tool, not like a portfolio template. It has one typeface, neutral greys, hairline structure and generous space, and the only drawings are the systems themselves. Colour has jobs and nothing else: green means real data is flowing, grey means simulated, and five muted layer tones tell the stages of a data platform apart in every diagram. The visitor chooses light or dark (it follows their system setting until they do), and both are designed, not inverted.\n\nEach screen holds one calm thing. The first screen is the claim, a sentence about who he is, two actions and one simple drawing of the pattern behind every system: many messy sources merge, get ingested, validated and stored, and come out as one trusted output. The dense architecture diagrams live one scroll down, inside an explorer window with a tab per system. Detail is always there, but it is never crammed into the first view. The owner rejected themed worlds (a departures board, a container yard, fanfold paper) and also rejected a first screen with a dense diagram packed under the intro (\"large and stacked\"). Calm on arrival, depth on demand.\n\nDark mode has its own light. The page is a soft near-black, lit from above on the first screen and falling off as you scroll. Sections alternate between the base and a slightly raised band, and on wide screens two hairline rails mark the content edges from top to bottom, like the column lines in the diagrams. Motion is data moving: short pulses travel the wires of a drawing twice when it first comes into view, then stop.",
+    "keyCharacteristics": [
+      "One typeface (Mona Sans, variable weight), tight display tracking, sentence case everywhere.",
+      "Ink-on-paper light theme and a lit, softly layered dark theme, with a header switch between them.",
+      "A centred first screen: claim, intro, two buttons and the pattern drawing; no stack pills, no stats row.",
+      "Systems drawn as real architecture diagrams with hover detail and selectable flows, one scroll down.",
+      "Colour only for meaning: live green, simulated grey, five layer tones.",
+      "Hairlines and tonal bands for structure; shadows only on the explorer window and floating panels.",
+      "The data-merge mark: two nodes merging into one green node."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Has a Job Rule",
+        "body": "Every coloured pixel must answer \"live, simulated, or which layer?\". If it answers none, it is grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Simulated Stays Grey Rule",
+        "body": "A system on simulated data never gets green, in a status, a pulse or a badge. Its dot is a hollow grey ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Costume Rule",
+        "body": "No uppercase kickers, no monospace for flavour, no SQL or terminal jokes, no gradient words. Type is set, not dressed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Where It Counts Rule",
+        "body": "Tabular figures only in tables, dates and figure callouts (`.tnum`); running text keeps the face's natural numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Calm Thing Rule",
+        "body": "Each screen has one dominant element. The first screen's is the claim; the dense diagrams start one scroll down.",
+        "section": "layout"
+      },
+      {
+        "name": "The Light Not Glow Rule",
+        "body": "Light falls from above in one direction, as a linear falloff. No radial glows, no coloured haze, no light behind elements.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the first screen to the claim, the intro, two buttons and the pattern drawing, centred, with room around them.",
+      "**Do** put dense detail (architecture maps, tables) one scroll down or deeper, inside windows and rows.",
+      "**Do** design both themes: check every change in light and dark, and on a wide monitor (about 2560px), a laptop (1280 to 1440px) and a phone (390px).",
+      "**Do** use green only for live data and grey for simulated, everywhere.",
+      "**Do** keep dark mode lit from above, alternating bands for sections, and rails on wide screens.",
+      "**Do** run motion as data pulses that play at most twice and respect reduced motion."
+    ],
+    "donts": [
+      "**Don't** bring back themed worlds (departures board, container yard, fanfold paper) or any metaphor costume.",
+      "**Don't** pack a dense diagram, stats row or stack pills into the first screen.",
+      "**Don't** use glow, radial haze, gradient text, dot grids, purple or blue gradients, uppercase eyebrow kickers, monospace as decoration, or icon-tile card grids.",
+      "**Don't** echo FIREBRIDGE's identity (dark with ember orange, Space Grotesk or Inter).",
+      "**Don't** use pure black (#000) for the dark ground; Night (#0b0b0d) is the floor.",
+      "**Don't** let anything animate continuously or advance on its own."
+    ]
+  }
+}
