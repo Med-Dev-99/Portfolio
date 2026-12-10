@@ -3,17 +3,24 @@
  * Architecture map: a data platform drawn the way it is built, layer by layer
  * (sources → ingest → process → store → serve), with selectable flows.
  *
- * - Selecting a flow lights up its path and dims the rest. While the map is on screen it steps
- *   through the flows by itself until someone interacts (never with reduced motion or on phones).
+ * - Selecting a route lights its stops and dims the rest.
+ * - When the map is first shown (or `play()` is called on it), small pulses travel along every edge,
+ *   layer by layer, twice, then stop. Green for real data, grey for a simulated system.
  * - Hovering or focusing a component shows what it does and lights up every flow that uses it.
  * - Wide screens get the SVG diagram with its caption underneath; phones get the caption, then the
  *   selected flow as a vertical pipeline.
  * - Without JavaScript: the full diagram with native tooltips, and every flow's caption.
  */
 import type { ArchMap, ArchNode, ArchGlyph } from '../data/profile';
+import Icon from './Icon.astro';
 
-interface Props { map: ArchMap }
-const { map } = Astro.props;
+interface Props {
+  map: ArchMap;
+  simulated?: boolean;
+  /** Wide screens: draw the diagram first, with the flow switch and caption under it. */
+  diagramFirst?: boolean;
+}
+const { map, simulated = false, diagramFirst = false } = Astro.props;
 
 // 16×16 stroke glyphs.
 const glyphs: Record<ArchGlyph, string> = {
@@ -46,17 +53,17 @@ const glyphs: Record<ArchGlyph, string> = {
 };
 
 // ---- geometry (SVG user units) ----
-const W = 1160, PAD = 8, TOP = 52, NODE_H = 54, ROW = 76;
+const W = 1160, PAD = 8, TOP = 52, NODE_H = 58, ROW = 78;
 const cols = map.layers.length;
 const colW = (W - PAD * 2) / cols;
-const nodeW = Math.round(Math.min(184, colW - 30));
+const nodeW = Math.round(Math.min(188, colW - 24));
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const cx = (layer: number) => PAD + colW * layer + colW / 2;
 const cy = (row: number) => TOP + row * ROW + NODE_H / 2;
 const maxRow = Math.max(...map.nodes.map((n) => n.row));
 const nodesBottom = TOP + maxRow * ROW + NODE_H;
 const laneY = nodesBottom + 20;
-const H = map.lane ? laneY + 34 + 10 : nodesBottom + 14;
+const H = map.lane ? laneY + 38 + 10 : nodesBottom + 14;
 
 // ---- which flows use each edge and node ----
 const byId = new Map(map.nodes.map((n) => [n.id, n] as const));
@@ -78,7 +85,7 @@ const edges = [...flowsOfEdge].map(([key, flows]) => {
   const x1 = cx(a.layer) + nodeW / 2, y1 = cy(a.row);
   const x2 = cx(b.layer) - nodeW / 2, y2 = cy(b.row);
   const m = (x1 + x2) / 2;
-  return { key, flows: flows.join(' '), d: `M${r1(x1)} ${r1(y1)}C${r1(m)} ${r1(y1)} ${r1(m)} ${r1(y2)} ${r1(x2)} ${r1(y2)}`, x2: r1(x2), y2: r1(y2) };
+  return { key, flows: flows.join(' '), delay: a.layer, d: `M${r1(x1)} ${r1(y1)}C${r1(m)} ${r1(y1)} ${r1(m)} ${r1(y2)} ${r1(x2)} ${r1(y2)}`, x2: r1(x2), y2: r1(y2) };
 });
 
 // ---- phone view: a flow's nodes grouped by layer ----
@@ -93,38 +100,37 @@ const pathOf = (edgesOfFlow: string[]) => {
   }
   return groups;
 };
-const num = (i: number) => String(i + 1).padStart(2, '0');
 const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
 ---
 
-<div class="am flex flex-col gap-5" data-am={map.id}>
-  <div class="am-chips flex flex-wrap gap-2" role="group" aria-label={`${map.title}: highlight one flow`}>
-    <button type="button" class="am-chip am-all" data-flow="" aria-pressed="true">All</button>
+<div class:list={['am flex flex-col gap-5', simulated && 'am-sim', diagramFirst && 'am-dfirst']} data-am={map.id}>
+  <div class:list={['am-chips flex flex-wrap gap-2', diagramFirst && 'min-[900px]:order-2']} role="group" aria-label={`${map.title}: highlight one flow`}>
+    <button type="button" class="am-chip am-all" data-flow="" aria-pressed="true">All routes</button>
     {map.flows.map((f) => <button type="button" class="am-chip" data-flow={f.id} aria-pressed="false">{f.name}</button>)}
   </div>
 
-  <div class="am-caps order-1 min-[900px]:order-3">
-    <p class="am-cap is-active m-0 text-[15px] leading-relaxed text-fg-2" data-cap="">{map.intro}</p>
+  <div class:list={['am-caps order-1', diagramFirst ? 'min-[900px]:order-3 min-[900px]:-mt-1' : 'min-[900px]:order-3']}>
+    <p class="am-cap is-active m-0 max-w-[68ch] text-[15.5px] leading-relaxed text-fg-2" data-cap="">{map.intro}</p>
     {map.flows.map((f) => (
       <div class="am-cap" data-cap={f.id}>
-        <p class="m-0 text-[15px] leading-relaxed text-fg-2"><b class="font-semibold text-fg">{f.name}.</b> {f.summary}</p>
-        <p class="m-0 mt-2.5 flex flex-wrap items-center gap-1.5">
-          {f.facts.map((t) => <span class="rounded-md border border-primary/25 bg-primary/8 px-2 py-0.5 font-mono text-[11.5px] text-primary">{t}</span>)}
-          {f.link && <a href={f.link.href} class="link ml-1 text-[13.5px]">{f.link.label} →</a>}
+        <p class="m-0 max-w-[68ch] text-[15.5px] leading-relaxed text-fg-2"><b class="font-semibold text-fg">{f.name}.</b> {f.summary}</p>
+        <p class="m-0 mt-3 flex flex-wrap items-center gap-2 text-[13px] text-fg">
+          {f.facts.map((t) => <span class="tag">{t}</span>)}
+          {f.link && <a href={f.link.href} class="link">{f.link.label} <Icon name="arrow-right" /></a>}
         </p>
       </div>
     ))}
   </div>
 
   <!-- Wide screens: the diagram -->
-  <div class="am-stage relative order-2 hidden min-[900px]:block">
+  <div class:list={['am-stage relative order-2 hidden min-[900px]:block', diagramFirst && 'min-[900px]:order-1 min-[900px]:mb-1']}>
     <svg viewBox={`0 0 ${W} ${H}`} class="block h-auto w-full" role="group" aria-label={map.title}>
       <g aria-hidden="true">
         {map.layers.map((l, i) => (
           <g class={`tone-${l.tone}`}>
-            <rect x={r1(PAD + colW * i + 4)} y="0" width={r1(colW - 8)} height={H} rx="14" class:list={['am-band', i % 2 === 1 && 'am-band-alt']} />
-            <circle cx={r1(cx(i) - (l.name.length * 3.9 + 26))} cy="25" r="3" class="am-head-dot" />
-            <text x={r1(cx(i))} y="29" text-anchor="middle" class="am-head" font-size="10.5">{num(i)} · {l.name.toUpperCase()}</text>
+            {i > 0 && <line x1={r1(PAD + colW * i)} x2={r1(PAD + colW * i)} y1="14" y2={H - 6} class="am-sep" />}
+            <circle cx={r1(cx(i) - l.name.length * 3.9 - 10)} cy="27" r="3.5" class="am-dot" />
+            <text x={r1(cx(i))} y="32" text-anchor="middle" class="am-head" font-size="14">{l.name}</text>
           </g>
         ))}
       </g>
@@ -133,8 +139,8 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
         {edges.map((e) => (
           <g class="am-edge" data-flows={e.flows}>
             <path d={e.d} class="am-base" />
-            <path d={e.d} class="am-flow" />
-            <circle cx={e.x2} cy={e.y2} r="3" class="am-end" />
+            <path d={e.d} class="am-pulse" pathLength="100" style={`--d:${e.delay}`} />
+            <circle cx={e.x2} cy={e.y2} r="2.5" class="am-end" />
           </g>
         ))}
       </g>
@@ -144,20 +150,20 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
         return (
           <g class:list={['am-node', tone(n.layer)]} data-flows={(flowsOfNode.get(n.id) ?? []).join(' ')} data-label={n.label} data-detail={n.detail} tabindex="0" aria-label={`${n.label}: ${n.detail}`}>
             <title>{n.label}: {n.detail}</title>
-            <rect x={x} y={y} width={nodeW} height={NODE_H} rx="12" class="am-box" />
-            <rect x={r1(x + 10)} y={r1(y + 13)} width="28" height="28" rx="8" class="am-ico" />
-            <g transform={`translate(${r1(x + 16)} ${r1(y + 19)})`} class="am-glyph" set:html={glyphs[n.icon]} />
-            <text x={r1(x + 48)} y={r1(y + 24)} class="am-label" font-size="13">{n.label}</text>
-            <text x={r1(x + 48)} y={r1(y + 40)} class="am-sub" font-size="10">{n.sub}</text>
+            <rect x={x} y={y} width={nodeW} height={NODE_H} rx="10" class="am-box" />
+            <rect x={r1(x + 10)} y={r1(y + 15)} width="28" height="28" rx="7" class="am-ico" />
+            <g transform={`translate(${r1(x + 16)} ${r1(y + 21)})`} class="am-glyph" set:html={glyphs[n.icon]} />
+            <text x={r1(x + 48)} y={r1(y + 27)} class="am-label" font-size="14.5">{n.label}</text>
+            <text x={r1(x + 48)} y={r1(y + 44)} class="am-sub" font-size="12">{n.sub}</text>
           </g>
         );
       })}
 
       {map.lane && (
         <g class="am-lane" aria-hidden="true">
-          <rect x={r1(cx(map.lane.from) - nodeW / 2)} y={laneY} width={r1(cx(map.lane.to) - cx(map.lane.from) + nodeW)} height="34" rx="10" />
-          <text x={r1(cx(map.lane.from) - nodeW / 2 + 16)} y={laneY + 21} class="am-lane-label" font-size="10.5">{map.lane.label.toUpperCase()}</text>
-          <text x={r1(cx(map.lane.from) - nodeW / 2 + 28 + map.lane.label.length * 8.4)} y={laneY + 21} class="am-lane-text" font-size="11.5">{map.lane.text}</text>
+          <rect x={r1(cx(map.lane.from) - nodeW / 2)} y={laneY} width={r1(cx(map.lane.to) - cx(map.lane.from) + nodeW)} height="38" rx="10" />
+          <text x={r1(cx(map.lane.from) - nodeW / 2 + 16)} y={laneY + 24} class="am-lane-label" font-size="13.5">{map.lane.label}</text>
+          <text x={r1(cx(map.lane.from) - nodeW / 2 + 32 + map.lane.label.length * 7.6)} y={laneY + 24} class="am-lane-text" font-size="13">{map.lane.text}</text>
         </g>
       )}
     </svg>
@@ -172,16 +178,16 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
         <ol class="m-0 list-none p-0">
           {pathOf(f.edges).map((g) => (
             <li class="am-step">
-              <p class="m-0 mb-1.5 font-mono text-[10.5px] uppercase tracking-[.14em] text-muted">{num(g.layer)} · {map.layers[g.layer].name}</p>
+              <p class="m-0 mb-1.5 text-[13px] font-medium text-muted">{map.layers[g.layer].name}</p>
               <div class="flex flex-wrap gap-2">
                 {g.nodes.map((n) => (
-                  <div class:list={['am-pnode flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-line bg-surface px-3 py-2', tone(n.layer)]}>
-                    <span class="am-pico grid size-8 shrink-0 place-items-center rounded-lg">
-                      <svg viewBox="0 0 16 16" class="size-4" aria-hidden="true" set:html={glyphs[n.icon]} />
+                  <div class="am-pnode flex min-w-0 flex-1 items-center gap-3 rounded-[10px] border border-line bg-surface px-3 py-2.5">
+                    <span class="am-pico grid size-6 shrink-0 place-items-center">
+                      <svg viewBox="0 0 16 16" class="size-[18px]" aria-hidden="true" set:html={glyphs[n.icon]} />
                     </span>
                     <span class="min-w-0">
-                      <span class="block text-[14px] font-semibold leading-tight text-fg">{n.label}</span>
-                      <span class="block font-mono text-[11px] leading-tight text-muted">{n.sub}</span>
+                      <span class="block text-[15px] font-semibold leading-tight text-fg">{n.label}</span>
+                      <span class="block text-[13px] leading-tight text-fg-2">{n.sub}</span>
                     </span>
                   </div>
                 ))}
@@ -191,84 +197,90 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
         </ol>
       </div>
     ))}
-    {map.lane && <p class="m-0 mt-4 rounded-lg border border-dashed border-line px-3 py-2 font-mono text-[11px] text-muted"><span class="text-violet">{map.lane.label}</span> · {map.lane.text}</p>}
+    {map.lane && <p class="m-0 mt-5 border-t border-line pt-3 text-[14px] text-fg-2"><span class="font-semibold text-fg">{map.lane.label}</span> · {map.lane.text}</p>}
   </div>
 </div>
 
 <style is:global>
-  .am { --am-dur: 4.8s; }
-  .am .tone-cyan { --tone: var(--cyan); }
-  .am .tone-primary { --tone: var(--primary); }
-  .am .tone-violet { --tone: var(--violet); }
-  .am .tone-amber { --tone: var(--amber); }
-  .am .tone-green { --tone: var(--green); }
-
-  /* Flow chips */
-  .am-chip { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 6px 13px; font-size: 13.5px; line-height: 1.25; transition: color .2s, background-color .2s, border-color .2s; }
+  /* Flow switch: a segmented row of pills; the selected one is solid ink. */
+  .am-chip {
+    min-height: 34px; border: 1px solid var(--line); background: var(--surface); color: var(--text-2); border-radius: 999px; padding: 5px 13px;
+    font-family: var(--font-sans); font-weight: 500; font-size: 13.5px; letter-spacing: -.005em; line-height: 1.2;
+    transition: color .15s, background-color .15s, border-color .15s;
+  }
   .am-chip:hover { color: var(--text); border-color: var(--line-strong); }
-  .am-chip:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .am-chip[aria-pressed='true'] { color: var(--primary-ink); background: var(--primary); border-color: transparent; }
-  .am[data-auto] .am-chip[aria-pressed='true']::after { content: ''; position: absolute; inset: auto 0 0 0; height: 2px; background: color-mix(in srgb, var(--primary-ink) 75%, transparent); transform-origin: left; animation: am-progress var(--am-dur) linear forwards; }
-  @keyframes am-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .am-chip[aria-pressed='true'] { color: var(--primary-ink); background: var(--primary); border-color: var(--primary); }
+  @media (pointer: coarse) { .am-chip { min-height: 44px; } }
   html:not(.js) .am-chips { display: none; }
-  @media (max-width: 899.98px) { .am-chip.am-all { display: none; } }
+  @media (max-width: 899.98px) {
+    .am-chip.am-all { display: none; }
+    /* Phones: one row that scrolls sideways instead of a stack of wrapped pills. */
+    .am-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: -18px; padding-inline: 18px; mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent); }
+    .am-chips::-webkit-scrollbar { display: none; }
+    .am-chip { flex: none; white-space: nowrap; }
+  }
 
   /* Captions: with JS one at a time, all stacked in one cell so the height never jumps. */
   .js .am-caps { display: grid; }
   .js .am-cap { grid-area: 1 / 1; visibility: hidden; }
   .js .am-cap.is-active { visibility: visible; }
   html:not(.js) .am-cap + .am-cap { margin-top: 12px; }
+  /* Diagram-first (the homepage explorer): the window's footer already says what the system is,
+     so no caption until a flow is picked, and the caption takes only the room it needs. */
+  @media (min-width: 900px) {
+    .js .am-dfirst .am-caps { display: block; }
+    .js .am-dfirst .am-cap { display: none; }
+    .js .am-dfirst .am-cap.is-active:not([data-cap='']) { display: block; }
+  }
+
+  /* Layer tones code the columns: sources, ingest, process, store, serve. */
+  .am .tone-cyan { --tone: var(--cyan); }
+  .am .tone-primary { --tone: var(--blue); }
+  .am .tone-violet { --tone: var(--violet); }
+  .am .tone-amber { --tone: var(--amber); }
+  .am .tone-green { --tone: var(--green); }
 
   /* Diagram */
-  .am-band { fill: var(--surface-2); opacity: .45; }
-  .am-band-alt { opacity: .8; }
-  .am-head { fill: var(--muted); font-family: var(--font-mono); letter-spacing: .14em; }
-  .am-head-dot { fill: var(--tone); }
-  .am-base { fill: none; stroke: var(--line-strong); stroke-width: 1.3; transition: stroke .3s; }
-  .am-flow { fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 2 10; opacity: .5; animation: am-dash 1.15s linear infinite; }
+  .am-sep { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
+  .am-dot { fill: var(--tone); }
+  .am-head { fill: var(--muted); font-family: var(--font-sans); font-weight: 500; }
+  .am-base { fill: none; stroke: var(--line-strong); stroke-width: 1.5; transition: stroke .2s, stroke-width .2s; }
   .am-end { fill: var(--line-strong); }
-  .am-edge.is-on .am-base { stroke: color-mix(in srgb, var(--primary) 45%, transparent); stroke-width: 2; }
-  .am-edge.is-on .am-flow { opacity: 1; stroke-width: 2.6; stroke-dasharray: 3 9; }
-  .am-edge.is-on .am-end { fill: var(--primary); }
-  .am-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; transition: stroke .3s, stroke-width .3s; }
-  .am-ico { fill: color-mix(in srgb, var(--tone) 12%, var(--surface)); stroke: color-mix(in srgb, var(--tone) 35%, transparent); transition: fill .3s; }
-  .am-glyph, .am-pico svg { color: var(--tone); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .am-label { fill: var(--text); font-family: var(--font-sans); font-weight: 600; }
-  .am-sub { fill: var(--muted); font-family: var(--font-mono); }
+  .am-edge.is-on .am-base { stroke: var(--text); stroke-width: 2; }
+  .am-edge.is-on .am-end { fill: var(--text); }
+  .am-pulse { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 9 300; stroke-dashoffset: 10; opacity: 0; }
+  .am-sim .am-pulse { stroke: var(--muted); }
+  .am.is-playing .am-pulse { animation: am-pulse 1.5s cubic-bezier(.45, 0, .25, 1) calc(var(--d) * .45s) 2; }
+  @keyframes am-pulse { 0% { stroke-dashoffset: 10; opacity: 1; } 92% { opacity: 1; } 100% { stroke-dashoffset: -100; opacity: 0; } }
+  .am-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; transition: stroke .2s; filter: drop-shadow(0 1px 1.5px rgb(16 16 24 / .06)); }
+  .am-ico { fill: color-mix(in srgb, var(--tone) 12%, transparent); }
+  .am-glyph, .am-pico svg { color: var(--tone, var(--muted)); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .am-label { fill: var(--text); font-family: var(--font-sans); font-weight: 600; letter-spacing: -.01em; }
+  .am-sub { fill: var(--muted); font-family: var(--font-sans); }
   .am-node { outline: none; cursor: default; }
-  .am-node:focus-visible .am-box { stroke: var(--primary); stroke-width: 2.4; }
-  .am-node.is-on .am-box { stroke: var(--tone); stroke-width: 1.8; }
-  .am-node.is-on .am-ico { fill: var(--tone); stroke: none; }
-  .am-node.is-on .am-glyph { color: var(--surface); }
-  .am-node.is-hover .am-box { stroke-width: 2.6; }
-  .am-node, .am-edge { transition: opacity .35s ease; }
-  .am .is-dim { opacity: .14; }
-  .am-lane rect { fill: color-mix(in srgb, var(--violet) 5%, transparent); stroke: color-mix(in srgb, var(--violet) 40%, var(--line)); stroke-dasharray: 4 4; }
-  .am-lane-label { fill: var(--violet); font-family: var(--font-mono); letter-spacing: .14em; }
-  .am-lane-text { fill: var(--text-2); font-family: var(--font-mono); }
-  @keyframes am-dash { to { stroke-dashoffset: -12; } }
+  .am-node:focus-visible .am-box { stroke: var(--text); stroke-width: 2; }
+  .am-node.is-on .am-box { stroke: var(--text); stroke-width: 1.5; }
+  .am-node.is-hover .am-box { stroke-width: 2; }
+  .am-node, .am-edge { transition: opacity .25s ease; }
+  .am .is-dim { opacity: .22; }
+  .am-lane rect { fill: var(--bg-2); stroke: var(--line); stroke-width: 1; }
+  .am-lane-label { fill: var(--text); font-family: var(--font-sans); font-weight: 600; }
+  .am-lane-text { fill: var(--muted); font-family: var(--font-sans); }
 
-  .am-tip { position: absolute; z-index: 5; max-width: 300px; pointer-events: none; border: 1px solid var(--line-strong); background: var(--surface); box-shadow: var(--shadow); border-radius: 10px; padding: 9px 12px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
-  .am-tip b { display: block; margin-bottom: 2px; color: var(--text); font-weight: 600; }
+  .am-tip { position: absolute; z-index: 5; max-width: 320px; pointer-events: none; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 11px 13px; font-size: 14px; line-height: 1.5; color: var(--text-2); box-shadow: var(--shadow-lg); }
+  .am-tip b { display: block; margin-bottom: 3px; font-weight: 600; font-size: 14.5px; color: var(--text); }
 
   /* Phone pipeline */
-  .am-pico { background: color-mix(in srgb, var(--tone) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent); }
   .js .am-path:not(.is-active) { display: none; }
   .js .am-path-title { display: none; }
   html:not(.js) .am-path + .am-path { margin-top: 28px; }
+  .am-pnode { --tone: var(--muted); }
   .am-step { position: relative; }
-  .am-step + .am-step { margin-top: 30px; }
-  .am-step + .am-step::before { content: ''; position: absolute; left: 27px; top: -26px; width: 2px; height: 20px; background: linear-gradient(var(--primary) 50%, transparent 0) 0 0 / 2px 8px; animation: am-vdash .9s linear infinite; }
-  @keyframes am-vdash { to { background-position: 0 8px; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .am-flow, .am-step + .am-step::before { animation: none; }
-  }
+  .am-step + .am-step { margin-top: 26px; }
+  .am-step + .am-step::before { content: ''; position: absolute; left: 22px; top: -22px; width: 1.5px; height: 16px; background: var(--line-strong); }
 </style>
 
 <script>
-  const DURATION = 4800;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 899.98px)');
 
   document.querySelectorAll<HTMLElement>('[data-am]').forEach((root) => {
@@ -284,9 +296,6 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
     root.querySelectorAll('.am-node > title').forEach((t) => t.remove());
 
     let active = '';
-    let stopped = false;
-    let visible = false;
-    let timer = 0;
 
     const light = (ids: string[] | null, hovered?: Element) => {
       for (const el of parts) {
@@ -307,33 +316,21 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
       light(id ? [id] : null);
     };
 
-    const halt = () => { stopped = true; clearTimeout(timer); delete root.dataset.auto; };
-    const schedule = () => {
-      clearTimeout(timer);
-      delete root.dataset.auto;
-      if (stopped || !visible || document.hidden || reduce.matches || narrow.matches) return;
-      void root.offsetWidth; // restart the progress bar
-      root.dataset.auto = '';
-      timer = window.setTimeout(() => {
-        const order = ['', ...flows];
-        select(order[(order.indexOf(active) + 1) % order.length]);
-        schedule();
-      }, DURATION);
-    };
-
-    chips.forEach((chip) => chip.addEventListener('click', () => { halt(); select(chip.dataset.flow ?? ''); }));
+    chips.forEach((chip) => chip.addEventListener('click', () => select(chip.dataset.flow ?? '')));
 
     const show = (node: SVGGElement) => {
-      halt();
       light((node.dataset.flows ?? '').split(' ').filter(Boolean), node);
       tip.querySelector('b')!.textContent = node.dataset.label ?? '';
       tip.querySelector('span')!.textContent = node.dataset.detail ?? '';
       tip.hidden = false;
+      // Rects are in viewport pixels; the tip is placed in the stage's own CSS pixels (they differ
+      // when the page is zoomed up for large screens).
+      const z = (stage as HTMLElement & { currentCSSZoom?: number }).currentCSSZoom ?? 1;
       const n = node.getBoundingClientRect();
       const s = stage.getBoundingClientRect();
-      const left = Math.min(Math.max(n.left - s.left + n.width / 2 - tip.offsetWidth / 2, 4), s.width - tip.offsetWidth - 4);
-      let top = n.top - s.top - tip.offsetHeight - 10;
-      if (top < 0) top = n.bottom - s.top + 10;
+      const left = Math.min(Math.max((n.left - s.left + n.width / 2) / z - tip.offsetWidth / 2, 4), s.width / z - tip.offsetWidth - 4);
+      let top = (n.top - s.top) / z - tip.offsetHeight - 10;
+      if (top < 0) top = (n.bottom - s.top) / z + 10;
       tip.style.left = `${left}px`;
       tip.style.top = `${top}px`;
     };
@@ -344,10 +341,20 @@ const tone = (layer: number) => `tone-${map.layers[layer].tone}`;
       node.addEventListener('focus', () => show(node));
       node.addEventListener('blur', hide);
     }
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !tip.hidden) hide(); });
 
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
-    document.addEventListener('visibilitychange', schedule);
-    narrow.addEventListener('change', () => { select(active); schedule(); });
+    narrow.addEventListener('change', () => select(active));
     select('');
+
+    // Pulses: play twice whenever the map is shown, then rest.
+    const play = () => {
+      root.classList.remove('is-playing');
+      void root.getBoundingClientRect().width;
+      root.classList.add('is-playing');
+    };
+    root.addEventListener('am:play', play);
+    new IntersectionObserver((entries, obs) => {
+      if (entries.some((en) => en.isIntersecting)) { play(); obs.disconnect(); }
+    }, { threshold: 0.35 }).observe(stage);
   });
 </script>
