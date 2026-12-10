@@ -106,7 +106,7 @@ export type ArchMap = {
 
 /** Freshtrack (private repositories): described in general terms, no client data. */
 export const freshtrack = {
-  badge: 'Freshtrack · since Dec 2023',
+  badge: 'Production platform · since Dec 2023',
   name: 'A real-time data platform for freight',
   summary:
     'Freshtrack lets exporters book and follow about 20,000 shipments a year by sea, road and air. I designed and run its data and AI: six production systems on one platform, from raw feeds to risk alerts.',
@@ -114,7 +114,7 @@ export const freshtrack = {
   map: {
     id: 'freshtrack',
     title: 'Freshtrack data platform architecture',
-    intro: 'Six production systems on one platform. Pick one to trace its data path, or hover any component to see what it does.',
+    intro: 'Six production systems on one platform. Pick a route to light its stops; hover or focus any stop to see what it does.',
     layers: [
       { name: 'Sources', tone: 'cyan' },
       { name: 'Ingest', tone: 'primary' },
@@ -131,14 +131,14 @@ export const freshtrack = {
       { id: 'nifi', layer: 1, row: 1, icon: 'merge', label: 'Apache NiFi', sub: 'streams · retries', detail: 'One entry point for every stream: routing, backpressure, retries and failure alerts.' },
       { id: 'n8n', layer: 1, row: 3, icon: 'workflow', label: 'n8n workflows', sub: 'IMAP · file triggers', detail: 'Email and file triggers; each message is routed by sender and subject to the right parser.' },
       { id: 'collect', layer: 1, row: 4, icon: 'browser', label: 'Web collectors', sub: 'HTTP · browsers', detail: 'HTTP and browser collectors with a proxy pool and bounded concurrency.' },
-      { id: 'unify', layer: 2, row: 0, icon: 'layers', label: 'Event unifier', sub: 'dedup · chronology', detail: 'One event model for every source: chronology guard over 11 ranked milestones, source priority, deduplication, propagation to sibling containers.' },
-      { id: 'geo', layer: 2, row: 1, icon: 'geofence', label: 'Geofencing', sub: 'zones · cold chain', detail: '12 Tanger Med zones (gate, passport, customs, scanner, ferry…) turn GPS into enter/exit milestones; light and temperature rules detect door openings and cold-chain risks.' },
+      { id: 'unify', layer: 2, row: 0, icon: 'layers', label: 'Event unifier', sub: 'dedup · chronology', detail: 'One event model for every source: chronology guard over ranked milestones, source priority, deduplication, propagation to sibling containers.' },
+      { id: 'geo', layer: 2, row: 1, icon: 'geofence', label: 'Geofencing', sub: 'zones · cold chain', detail: 'Port zones (gate, passport, customs, scanner, ferry…) turn GPS into enter/exit milestones; light and temperature rules detect door openings and cold-chain risks.' },
       { id: 'lake', layer: 2, row: 2, icon: 'columns', label: 'Lakehouse', sub: 'Databricks · Parquet', detail: 'Raw history landed as Parquet on ADLS Gen2 and processed with Spark on Azure Databricks.' },
       { id: 'docai', layer: 2, row: 3, icon: 'scan', label: 'Document AI', sub: 'parse · OCR · LLM', detail: 'CSV and Excel parsers, a self-hosted OCR service and LLM extraction, validated against one schema per document type.' },
       { id: 'normalise', layer: 2, row: 4, icon: 'shuffle', label: 'DCSA normaliser', sub: 'schedules · tracking', detail: 'Schedules, tariffs, tracking events and vessel positions mapped to the DCSA standard.' },
       { id: 'pg', layer: 3, row: 1, icon: 'database', label: 'PostgreSQL', sub: 'PostGIS · audit', detail: 'Unified events, shipment state and an audit trail of every alert sent, also used to never send one twice.' },
       { id: 'cache', layer: 3, row: 4, icon: 'bolt', label: 'Result cache', sub: '6-week windows', detail: 'Six-week schedule windows: repeated searches answer in milliseconds and never hit a carrier.' },
-      { id: 'alerts', layer: 4, row: 1, icon: 'bell', label: 'Alerts & risks', sub: '14 alert types', detail: 'ETA/ETD risk, demurrage, missing containers, temperature and door alerts: deduplicated, retried and audited.' },
+      { id: 'alerts', layer: 4, row: 1, icon: 'bell', label: 'Alerts & risks', sub: 'risk · deduplicated', detail: 'ETA/ETD risk, demurrage, missing containers, temperature and door alerts: deduplicated, retried and audited.' },
       { id: 'bi', layer: 4, row: 2, icon: 'chart', label: 'Dashboards', sub: 'Superset · LLM', detail: 'Carrier scorecards, port-stage and trajectory durations, client delay analysis, and briefings written by an LLM from the computed metrics.' },
       { id: 'api', layer: 4, row: 3.3, icon: 'code', label: 'Platform APIs', sub: 'DCSA · booking', detail: 'DCSA booking, schedule and tracking APIs consumed by the Freshtrack platform.' },
     ],
@@ -148,14 +148,14 @@ export const freshtrack = {
         id: 'maritime',
         name: 'Maritime track & trace',
         summary: 'Carrier APIs and AIS feeds merged into one container timeline; impossible or stale events are rejected before they reach a customer.',
-        facts: ['11-stage chronology guard', '14 alert types', 'ETA/ETD risk · demurrage'],
+        facts: ['chronology guard', 'ETA/ETD risk', 'demurrage alerts'],
         edges: ['carriers>nifi', 'ais>nifi', 'nifi>unify', 'unify>pg', 'pg>alerts'],
       },
       {
         id: 'truck',
         name: 'Truck IoT & cold chain',
         summary: 'GPS and sensor readings become port milestones, door-opening alerts and cold-chain risks, with ETAs from historical route segments.',
-        facts: ['12 geofenced zones', 'risk predicted at 16 h', '3 IoT providers'],
+        facts: ['geofenced port zones', 'cold-chain risk', 'segment ETAs'],
         edges: ['iot>nifi', 'nifi>geo', 'geo>pg', 'pg>alerts'],
       },
       {
@@ -208,7 +208,7 @@ export const firebridge = {
   map: {
     id: 'firebridge',
     title: 'FIREBRIDGE architecture',
-    intro: 'Three paths from one source of truth. Pick one, or hover any component.',
+    intro: 'Three routes from one source of truth. Pick a route, or hover or focus any stop.',
     layers: [
       { name: 'Source', tone: 'cyan' },
       { name: 'Ingest', tone: 'primary' },
@@ -263,7 +263,7 @@ export const predictiveMaintenance = {
   map: {
     id: 'predmaint',
     title: 'Predictive maintenance platform architecture',
-    intro: 'A streaming lakehouse with live ML on top. Pick a path, or hover any component.',
+    intro: 'A streaming lakehouse with live ML on top. Pick a route, or hover or focus any stop.',
     layers: [
       { name: 'Source', tone: 'cyan' },
       { name: 'Ingest', tone: 'primary' },
@@ -288,7 +288,7 @@ export const predictiveMaintenance = {
     flows: [
       {
         id: 'lakehouse',
-        name: 'Medallion lakehouse',
+        name: 'Lakehouse: raw to clean to ready',
         summary: 'Kafka into Delta Lake on S3: raw Bronze, contract-valid deduplicated Silver, rejects with reasons, per-minute Gold.',
         facts: ['0 duplicates in Silver', 'exactly-once into Postgres', '~22 events/s'],
         edges: ['sim>kafka', 'kafka>bronze', 'bronze>silver', 'bronze>quarantine', 'silver>gold', 'gold>grafana'],
@@ -313,7 +313,7 @@ export const smartFarming = {
   map: {
     id: 'farm',
     title: 'Smart farming platform architecture',
-    intro: 'Real weather and farm locations, simulated probes. Pick a path, or hover any component.',
+    intro: 'Real weather and farm locations, simulated probes. Pick a route, or hover or focus any stop.',
     layers: [
       { name: 'Field', tone: 'cyan' },
       { name: 'Edge', tone: 'primary' },
@@ -410,7 +410,7 @@ export const experience = [
     /** Shown on the website, where the Work section already details each system. */
     site: [
       'Designed and run the data and AI platform behind ~20,000 sea, road and air shipments a year: ingestion with Apache NiFi and n8n, Python pipelines, PostgreSQL/PostGIS, ADLS Gen2 and Databricks.',
-      'Six production systems on it, from real-time track & trace and cold-chain risk to document AI and analytics (see the architecture above).',
+      'Real-time container and truck tracking, cold-chain risk alerts, email-to-API bookings, document AI and carrier analytics, each with data-quality guards before anything reaches a customer.',
     ],
     /** Full version, used in the resume PDF. */
     points: [
@@ -469,6 +469,8 @@ export const about = {
   ],
   facts: [
     { label: 'Based in', value: 'Agadir, Morocco' },
+    { label: 'Available for', value: 'Remote roles or relocation · freelance projects' },
+    { label: 'Languages', value: 'English' },
     { label: 'Focus', value: 'Data platforms · pipelines · applied AI' },
     { label: 'Education', value: 'MSc Big Data & AI, Ibn Zohr University' },
     { label: 'Recognition', value: 'NASA Space Apps 2026: Galactic Problem Solver' },
