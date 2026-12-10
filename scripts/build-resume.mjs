@@ -6,7 +6,7 @@
  *
  * Outputs (committed, served from /public):
  *   public/resume/Mohamed-El-Korchi-Resume.pdf
- *   public/og.png, public/og-firebridge.png, public/og-docker-inspector.png
+ *   public/og.png, public/og-tracking-platform.png, public/og-firebridge.png, public/og-docker-inspector.png
  *   public/favicon.ico, public/apple-touch-icon.png (from public/favicon.svg)
  *
  * Needs Chrome/Chromium. Set CHROME_PATH if it isn't found automatically.
@@ -40,9 +40,9 @@ function findChrome() {
 
 const font = (pkg, file) =>
   `data:font/woff2;base64,${readFileSync(require.resolve(`${pkg}/files/${file}`)).toString('base64')}`;
+// The Open Graph cards use the site's typeface (Mona Sans, variable weight).
 const fonts = `
-  @font-face { font-family: Geist; font-weight: 100 900; src: url(${font('@fontsource-variable/geist', 'geist-latin-wght-normal.woff2')}) format('woff2'); }
-  @font-face { font-family: Mono; font-weight: 100 900; src: url(${font('@fontsource-variable/geist-mono', 'geist-mono-latin-wght-normal.woff2')}) format('woff2'); }
+  @font-face { font-family: Mona; font-weight: 200 900; src: url(${font('@fontsource-variable/mona-sans', 'mona-sans-latin-wght-normal.woff2')}) format('woff2'); }
 `;
 /*
  * The PDF uses static font files (scripts/fonts, SIL OFL 1.1, from the official geist package).
@@ -134,39 +134,46 @@ ${projects.map((p) => `<div class="item">
 </div>
 </body></html>`;
 
-/* ---------------- Open Graph images (1200×630) ---------------- */
-// The brand mark: a tiny DAG (one source fanning out to two sinks).
-const dag = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 32 32"><path d="M10.5 16c4.5 0 4.5-6 9-6M10.5 16c4.5 0 4.5 6 9 6" fill="none" stroke="#aab5ca" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="16" r="3.2" fill="#6d8bff"/><circle cx="22" cy="10" r="3.2" fill="#38d5f2"/><circle cx="22" cy="22" r="3.2" fill="#a98bff"/></svg>`;
+/* ---------------- Open Graph images (1200×630) ----------------
+ * The site's dark surface: lit from above, hairline rails at the content edges, one typeface, the
+ * data-merge mark. The homepage card carries the pattern from the first screen (Ingest, Validate,
+ * Store, Serve); case-study cards carry the system's status instead (green dot = live data).
+ */
+const mark = (h) => `<svg height="${h}" viewBox="4 5 24 22"><path d="M13 10.5c3.5 0 2.5 5.5 6 5.5M13 21.5c3.5 0 2.5-5.5 6-5.5" fill="none" stroke="#8a8a96" stroke-width="1.8" stroke-linecap="round"/><rect x="6" y="7" width="7" height="7" rx="2" fill="#ededf0"/><rect x="6" y="18" width="7" height="7" rx="2" fill="#ededf0"/><rect x="19" y="12.5" width="7" height="7" rx="2" fill="#3ccf8e"/></svg>`;
+const stages = [['Ingest', '#7ea2ff'], ['Validate', '#ab98f5'], ['Store', '#f0b24a'], ['Serve', '#3ccf8e']];
+const pipeline = `<div class="pipe">${stages.map(([name, tone], i) => `${i ? '<i></i>' : ''}<span${i === stages.length - 1 ? ' class="out"' : ''}><b style="background:${tone}"></b>${name}</span>`).join('')}</div>`;
 
-const ogTemplate = ({ query, title, subtitle, foot }) => `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}
+const ogTemplate = ({ title, subtitle, foot, status }) => `<!doctype html><html><head><meta charset="utf-8"><style>${fonts}
   * { box-sizing: border-box; margin: 0; }
-  body { width: 1200px; height: 630px; overflow: hidden; background: #060912; color: #e8edf7; font-family: Geist, sans-serif; position: relative; }
-  .bg { position: absolute; inset: 0; background:
-    radial-gradient(55% 70% at 90% 0%, rgba(109,139,255,.30), transparent 70%),
-    radial-gradient(40% 55% at 0% 100%, rgba(169,139,255,.16), transparent 70%),
-    radial-gradient(rgba(148,163,196,.16) 1.2px, transparent 1.4px) 0 0/26px 26px; }
-  .wrap { position: absolute; inset: 0; padding: 70px 80px; display: flex; flex-direction: column; }
-  .query { font: 500 22px Mono, monospace; color: #aab5ca; }
-  .query b { color: #8ea5ff; font-weight: 500; } .query i { color: #3ddc97; font-style: normal; }
-  h1 { font: 600 90px/1 Geist, sans-serif; letter-spacing: -.05em; margin-top: 30px; }
-  h1 span { background: linear-gradient(90deg, #6d8bff, #a98bff); -webkit-background-clip: text; color: transparent; }
-  p { font-size: 29px; line-height: 1.35; color: #aab5ca; margin-top: 24px; max-width: 940px; }
-  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font: 500 22px Mono, monospace; color: #7d899f; }
-  .mark { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; border: 2px solid rgba(148,163,196,.22); background: #0c1220; }
-  .flow { display: flex; align-items: center; gap: 10px; }
-  .flow span { width: 12px; height: 12px; border-radius: 99px; }
-</style></head><body><div class="bg"></div><div class="wrap">
-  <div class="query">${query}</div>
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; color: #ededf0; font-family: Mona, sans-serif;
+    background: linear-gradient(180deg, #17181c 0, #0e0e11 55%, #0b0b0d 100%); -webkit-font-smoothing: antialiased; }
+  .rail { position: absolute; top: 0; bottom: 0; width: 1px; background: #232328; }
+  .wrap { position: absolute; inset: 0; padding: 54px 80px 56px; display: flex; flex-direction: column; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; letter-spacing: -.015em; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 500; color: #3ccf8e; }
+  .status::before { content: ''; width: 10px; height: 10px; border-radius: 99px; background: currentColor; }
+  .status.neutral { color: #a8a8b3; }
+  h1 { margin-top: auto; max-width: 1010px; font-size: 74px; line-height: 1.05; font-weight: 600; letter-spacing: -.045em; }
+  p { margin-top: 22px; max-width: 940px; font-size: 27px; line-height: 1.42; color: #a8a8b3; }
+  .foot { margin-top: 40px; padding-top: 24px; border-top: 1px solid #232328; display: flex; justify-content: space-between; align-items: center; font-size: 22px; font-weight: 500; color: #8a8a96; }
+  .pipe { display: flex; align-items: center; }
+  .pipe span { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; border: 1px solid #2f2f35; border-radius: 10px; background: #141417; color: #ededf0; font-size: 18px; font-weight: 600; }
+  .pipe span.out { border-color: rgba(60, 207, 142, .55); }
+  .pipe b { width: 8px; height: 8px; border-radius: 99px; }
+  .pipe i { width: 20px; height: 1.5px; background: #2f2f35; }
+</style></head><body><div class="rail" style="left:40px"></div><div class="rail" style="right:40px"></div><div class="wrap">
+  <div class="top"><div class="brand">${mark(30)}Mohamed El Korchi</div>${status ? `<span class="status${status.neutral ? ' neutral' : ''}">${status.label}</span>` : ''}</div>
   <h1>${title}</h1>
   <p>${subtitle}</p>
-  <div class="foot"><span>${foot}</span><span class="mark">${dag(46)}</span></div>
+  <div class="foot"><span>${foot}</span>${status ? '' : pipeline}</div>
 </div></body></html>`;
 
 const ogs = [
-  { file: 'og.png', query: '&gt; <b>SELECT</b> * <b>FROM</b> engineers <b>WHERE</b> name = <i>\'Mohamed El Korchi\'</i>;', title: 'Raw data in.<br><span>Trusted answers out.</span>', subtitle: 'AI &amp; Data Engineer designing data platforms end to end: real-time pipelines, data quality, lakehouse ELT and grounded LLM agents.', foot: 'mohamedelkorchi.com' },
-  { file: 'og-tracking-platform.png', query: '&gt; <b>SELECT</b> * <b>FROM</b> case_studies <b>WHERE</b> project = <i>\'tracking-platform\'</i>;', title: 'Tracking &amp; Schedules<br><span>Platform</span>', subtitle: 'One real-time API over 24 shipping carriers and IoT trackers: normalised, cached, load-tested and monitored end to end. Built at Freshtrack.', foot: 'mohamedelkorchi.com/work/tracking-platform' },
-  { file: 'og-firebridge.png', query: '&gt; <b>SELECT</b> * <b>FROM</b> case_studies <b>WHERE</b> project = <i>\'firebridge\'</i>;', title: 'FIREBRIDGE', subtitle: '666.9M NASA satellite fire records, archived, audited and served as one comparable fire history. NASA Space Apps Challenge 2026.', foot: 'mohamedelkorchi.com/work/firebridge' },
-  { file: 'og-docker-inspector.png', query: '&gt; <b>SELECT</b> * <b>FROM</b> case_studies <b>WHERE</b> project = <i>\'docker-inspector\'</i>;', title: 'Docker Inspector', subtitle: 'A flight recorder for your containers: crash diagnosis, 7-day history and configuration audits for Docker on Linux.', foot: 'mohamedelkorchi.com/work/docker-inspector' },
+  { file: 'og.png', title: 'I make messy, real&#8209;world data trustworthy, then build AI on&nbsp;it.', subtitle: 'Data engineer in Agadir, Morocco. I design, build and run data and AI platforms end to end.', foot: 'mohamedelkorchi.com' },
+  { file: 'og-tracking-platform.png', status: { label: 'In production' }, title: 'Tracking &amp; Schedules Platform', subtitle: 'One real-time API over 24 shipping carriers and IoT trackers: normalised, cached, load-tested and monitored end to end. Built at Freshtrack.', foot: 'mohamedelkorchi.com/work/tracking-platform' },
+  { file: 'og-firebridge.png', status: { label: 'Live' }, title: 'FIREBRIDGE', subtitle: '666.9M NASA satellite fire records, archived, audited and served as one comparable fire history. NASA Space Apps Challenge 2026.', foot: 'mohamedelkorchi.com/work/firebridge' },
+  { file: 'og-docker-inspector.png', status: { label: 'Open source', neutral: true }, title: 'Docker Inspector', subtitle: 'A flight recorder for your containers: crash diagnosis, 7-day history and configuration audits for Docker on Linux.', foot: 'mohamedelkorchi.com/work/docker-inspector' },
 ];
 
 // Icons are rendered from public/favicon.svg, the single source of the browser-tab icon.
