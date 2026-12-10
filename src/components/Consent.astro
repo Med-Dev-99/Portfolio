@@ -7,8 +7,8 @@
 import { site } from '../data/profile';
 ---
 
-<div class="consent" data-consent data-ga={site.gaId} role="dialog" aria-live="polite" aria-label="Analytics consent" hidden>
-  <p class="m-0 text-[14px] leading-snug text-fg-2">
+<div class="consent" data-consent data-ga={site.gaId} role="region" aria-label="Analytics consent" hidden>
+  <p class="m-0 text-[15px] leading-snug text-fg-2">
     I use Google Analytics to see how visitors use this site. Is it OK to set analytics cookies?
   </p>
   <div class="flex shrink-0 gap-2">
@@ -19,10 +19,10 @@ import { site } from '../data/profile';
 
 <style>
   .consent {
-    position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; margin-inline: auto; max-width: 640px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
-    padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 14px;
-    background: var(--surface); box-shadow: var(--shadow);
+    position: fixed; z-index: 60; left: 16px; bottom: 16px; width: min(380px, calc(100vw - 32px));
+    display: grid; gap: 12px;
+    padding: 14px 16px; border: 2px solid var(--line-strong); border-radius: 2px;
+    background: var(--bg); box-shadow: 0 12px 32px -12px rgb(0 0 0 / .6);
   }
   .consent[hidden] { display: none; }
 </style>
@@ -67,7 +67,17 @@ import { site } from '../data/profile';
   if (root && id) {
     const choice = read();
     if (choice === 'granted') load();
-    else if (choice === null) root.hidden = false;
+    else if (choice === null) {
+      // Ask after the visitor starts reading (first scroll) or after a few seconds, so the notice
+      // never sits on top of the first screen's actions.
+      let timer = 0;
+      const ask = () => { clearTimeout(timer); removeEventListener('scroll', ask); if (read() === null) root.hidden = false; };
+      addEventListener('scroll', ask, { passive: true, once: true });
+      timer = window.setTimeout(ask, 6000);
+    }
+
+    // Esc closes the notice without choosing; it comes back on the next visit.
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) root.hidden = true; });
 
     root.addEventListener('click', (e) => {
       const btn = (e.target as Element).closest<HTMLElement>('[data-consent-choice]');
