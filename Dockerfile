@@ -31,7 +31,7 @@ RUN npm run build \
 # Alpine's own nginx package gets security fixes sooner than the official Nginx images
 # (1.30.8 here, while nginx-unprivileged still ships 1.30.6 with critical CVEs).
 # Only nginx and its few libraries are installed: no modules, no curl, no Node.
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 ARG GIT_SHA=dev
 LABEL org.opencontainers.image.title="mohamedelkorchi.com" \
       org.opencontainers.image.description="Portfolio of Mohamed El Korchi, AI & Data Engineer" \
